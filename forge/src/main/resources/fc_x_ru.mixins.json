@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "rocks.fosstoaster.fcxru.mixin",
+  "refmap": "fc_x_ru.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+  ],
+  "mixins": [
+    "PeatFarmlandMixin",
+    "SiltFarmlandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

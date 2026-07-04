@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "fc_x_ru",
+  "version": "${version}",
+  "name": "Farm & Charm x Regions Unexplored compat",
+  "description": "Adds Regions Unexplored farmlands support to Farm & Charm",
+  "authors": [
+    "FOSStoaster"
+  ],
+  "contact": {
+    "sources": "https://github.com/shizotoaster/fc-x-ru"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "mixins": [
+    "fc_x_ru.mixins.json"
+  ],
+  "depends": {
+    "farm_and_charm": ">=1.0.14",
+    "regions_unexplored": ">=0.5.6"
+  }
+}

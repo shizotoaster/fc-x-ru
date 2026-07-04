@@ -1,0 +1,83 @@
+plugins {
+    id 'com.gradleup.shadow'
+}
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+loom {
+    mixin {
+        defaultRefmapName = "fc_x_ru.refmap.json"
+    }
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+
+    // Files in this configuration will be bundled into your mod using the Shadow plugin.
+    // Don't use the `shadow` configuration from the plugin itself as it's meant for excluding files.
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+repositories {
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+
+    // Fabric API. This is technically optional, but you probably want it anyway.
+    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+
+    modImplementation "maven.modrinth:architectury-api:${rootProject.architectury_version}+fabric"
+    modImplementation "maven.modrinth:lets-do-farm-charm:${rootProject."farm_and_charm_version.fabric"}"
+    modImplementation "maven.modrinth:cloth-config:${cloth_config_version}+fabric"
+
+    modImplementation "maven.modrinth:regions-unexplored:A-${regions_unexplored_version}"
+    modImplementation "maven.modrinth:forge-config-api-port:${forge_config_api_port_version}-Fabric"
+    modImplementation "maven.modrinth:terrablender:${rootProject."terrablender_version.fabric"}"
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand version: inputs.properties.version
+    }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+}
+
+remapJar {
+    inputFile.set shadowJar.archiveFile
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.register('copyRefmap', Copy) {
+    from sourceSets.main.output.classesDirs
+    include "**/*.refmap.json"
+    into sourceSets.main.output.resourcesDir
+    dependsOn compileJava
+}
+
+jar.dependsOn copyRefmap
+shadowJar.dependsOn copyRefmap

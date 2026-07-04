@@ -1,0 +1,28 @@
+modLoader = "lowcodefml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "fc_x_ru"
+version = "${version}"
+displayName = "Farm & Charm x Regions Unexplored compat"
+authors = "FOSStoaster"
+description = '''
+Adds Regions Unexplored farmlands support to Farm & Charm
+'''
+logoFile = "icon.png"
+displayURL = "https://github.com/shizotoaster/fc-x-ru"
+
+[[dependencies.fc_x_ru]]
+modId = "farm_and_charm"
+mandatory = true
+versionRange = "[1.0.14,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fc_x_ru]]
+modId = "regions_unexplored"
+mandatory = true
+versionRange = "[0.5.6,)"
+ordering = "NONE"
+side = "BOTH"
